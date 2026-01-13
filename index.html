@@ -9,8 +9,46 @@
 </head>
 <body>
 
-    <h2>Tic Tac Toe</h2>
-    <p>Check the console!</p>
+    <div class="game-container">
+        <h1>Tic Tac Toe</h1>
+
+        <div class="game-winner-result disable"></div>
+        
+        <div class="controls">
+            <button id="play">PLAY</button>
+            <button id="reset">RESET</button>
+        </div>
+
+        <div class="grid-container disable">
+            <div data-board-cell="one" class="grid-cell"></div>
+            <div data-board-cell="two" class="grid-cell"></div>
+            <div data-board-cell="three" class="grid-cell"></div>
+            <div data-board-cell="four" class="grid-cell"></div>
+            <div data-board-cell="five" class="grid-cell"></div>
+            <div data-board-cell="six" class="grid-cell"></div>
+            <div data-board-cell="seven" class="grid-cell"></div>
+            <div data-board-cell="eight" class="grid-cell"></div>
+            <div data-board-cell="nine" class="grid-cell"></div>
+        </div>
+    </div>
+
+    <dialog class="player-creation-window">
+        <h4>Enter players names</h4>
+        <form method="dialog">
+
+            <div>
+                <label for="player-x-name">Player X:</label>
+                <input type="text" id="player-x-name">
+            </div>
+
+            <div>
+                <label for="player-o-name">Player O:</label>
+                <input type="text" id="player-o-name">
+            </div>
+
+            <button id="start">START</button>
+        </form>
+    </dialog>
     
     <script src="js/main.js"></script>
 </body>

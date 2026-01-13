@@ -1,3 +1,5 @@
+// TODO: Refactor from the console to the window
+
 const chessboard = (function (){
     const board = [
         ["*", "*", "*",],
@@ -92,7 +94,3 @@ const chessboard = (function (){
 
     return { showBoard, playerX, playerO };
 }());
-
-chessboard.playerX(0, 1);
-chessboard.playerX(1, 1);
-chessboard.playerX(2, 1); 

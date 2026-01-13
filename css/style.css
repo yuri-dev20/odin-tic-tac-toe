@@ -1,15 +1,104 @@
-* {
-    margin: 0;
-    padding: 0;
+body {
+    background: rgb(21, 21, 21);
+    color: #fff;
 }
 
-body {
+dialog {
+    background: rgba(0, 0, 0, 0.531);
+    border-radius: 10px;
+    color: #fff;
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.501);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    outline: none;
+    padding: 8px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.game-container {
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 25px;
-    background: rgb(21, 21, 21);
-    color: #fff;
+}
+
+.game-winner-result {
+    font-size: 30px;
+}
+
+.controls {
+    display: flex;
+    gap: 20px;
+}
+
+#play {
+    background: rgb(151, 238, 151);
+}
+
+#reset {
+    background: rgb(246, 223, 93);
+}
+
+#start {
+    background: rgba(105, 123, 255, 0.76);
+}
+
+.grid-container {
+    min-width: 400px;
+    min-height: 400px;
+    padding: 10px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows:repeat(3, 1fr);
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.531);
+}
+
+.grid-cell {
+    background: rgba(0, 0, 0, 0.509);
+    border: 5px solid rgba(0, 0, 0, 0.442);
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .3s ease;
+}
+
+.grid-cell:hover {
+    background: rgba(20, 20, 20, 0.505);
+}
+
+.x-marker {
+    color: rgb(85, 122, 159);
+}
+
+.o-marker {
+    color: rgb(248, 126, 130);
+}
+
+.disable {
+    display: none;
 }
