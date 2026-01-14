@@ -1,4 +1,5 @@
 const ticTacToeBoard = document.querySelector(".grid-container");
+const winnerAnnouncement = document.querySelector(".game-winner-result");
 const playBtn = document.querySelector("#play");
 const startBtn = document.querySelector("#start");
 const resetBtn = document.querySelector("#reset");
@@ -35,14 +36,16 @@ function createPlayer(name, mark) {
         gameBoard.setCell(index, mark);
 
         if (gameBoard.checkWinCondition(mark)) {
-            console.log(`${name} - (${mark}) WON!!!!!`);
             gameState.isRunning = false;
+            winnerAnnouncement.classList.remove("disable");
+            winnerAnnouncement.textContent = `${name} - (${mark}) WON!!!!!`;
             return;
         }
 
         if (gameBoard.checkDraw()) {
-            console.log("It's a DRAW!");
             gameState.isRunning = false;
+            winnerAnnouncement.classList.remove("disable");
+            winnerAnnouncement.textContent = "It's a DRAW!";
             return;
         }
 
@@ -94,11 +97,9 @@ boardDivCells.forEach((cell, index) => {
     cell.addEventListener("click", () => {
         if (gameState.turn === "X") {
             playerX.makeMove(cell, index);
-            console.log(`cell${cell} - index ${index} - player X`);
-
+            
         } else {
             playerO.makeMove(cell, index);
-            console.log(`cell${cell} - index ${index} - player O`);
         }
     });
 });
@@ -121,7 +122,13 @@ startBtn.addEventListener("click", () => {
 
 resetBtn.addEventListener("click", (e) => {
     gameBoard.reset();
-    boardDivCells.forEach(cell => cell.textContent = "");
+    boardDivCells.forEach(cell => {
+        cell.textContent = "";
+        cell.classList.remove("x-marker", "o-marker");
+    });
     ticTacToeBoard.classList.add("disable");
+    winnerAnnouncement.textContent = "";
+    winnerAnnouncement.classList.add("disable");
+    
     playBtn.disabled = false;
 });
