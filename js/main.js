@@ -1,6 +1,7 @@
 const ticTacToeBoard = document.querySelector(".grid-container");
 const playBtn = document.querySelector("#play");
 const startBtn = document.querySelector("#start");
+const resetBtn = document.querySelector("#reset");
 const playerRegisterDialog = document.querySelector(".player-creation-window");
 const boardDivCells = document.querySelectorAll(".grid-cell");
 
@@ -39,6 +40,12 @@ function createPlayer(name, mark) {
             return;
         }
 
+        if (gameBoard.checkDraw()) {
+            console.log("It's a DRAW!");
+            gameState.isRunning = false;
+            return;
+        }
+
         gameState.turn = mark === "X" ? "O" : "X";
     };
 
@@ -72,7 +79,15 @@ const gameBoard = (function (){
 
     };
 
-    return { setCell, checkWinCondition };
+    const checkDraw = () => {
+    return board.every(cell => cell !== null) &&
+        !checkWinCondition("X") &&
+        !checkWinCondition("O");
+    };
+
+    const reset = () => board.fill(null);
+
+    return { setCell, checkWinCondition, checkDraw, reset };
 }());
 
 boardDivCells.forEach((cell, index) => {
@@ -90,11 +105,23 @@ boardDivCells.forEach((cell, index) => {
 
 playBtn.addEventListener("click", () => {
     playerRegisterDialog.showModal();
+    playBtn.disabled = true;
 });
 
 startBtn.addEventListener("click", () => {
     playerX = createPlayer(document.querySelector("#player-x-name").value, "X");
     playerO = createPlayer(document.querySelector("#player-o-name").value, "O");
+    
+    gameBoard.reset();
+    boardDivCells.forEach(cell => cell.textContent = "");
+
     ticTacToeBoard.classList.remove("disable");
     playGame();
+});
+
+resetBtn.addEventListener("click", (e) => {
+    gameBoard.reset();
+    boardDivCells.forEach(cell => cell.textContent = "");
+    ticTacToeBoard.classList.add("disable");
+    playBtn.disabled = false;
 });
